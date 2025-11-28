@@ -1,0 +1,51 @@
+// App.js
+import React, { useState, useEffect } from 'react';
+import './App.css';
+import Sidebar from './components/Sidebar';
+import Header from './components/Header';
+import DashboardOverview from './components/DashboardOverview';
+import AdminPanel from './components/AdminPanel';
+import CitizenPortal from './components/CitizenPortal';
+import ObserverTools from './components/ObserverTools';
+import AnalystReports from './components/AnalystReports';
+
+function App() {
+  const [activeRole, setActiveRole] = useState('overview');
+  const [user, setUser] = useState({
+    name: 'Alex Johnson',
+    role: 'Election Observer'
+  });
+
+  const renderRoleSection = () => {
+    switch (activeRole) {
+      case 'overview':
+        return <DashboardOverview />;
+      case 'admin':
+        return <AdminPanel />;
+      case 'citizen':
+        return <CitizenPortal />;
+      case 'observer':
+        return <ObserverTools />;
+      case 'analyst':
+        return <AnalystReports />;
+      default:
+        return <DashboardOverview />;
+    }
+  };
+
+  return (
+    <div className="app">
+      <Sidebar 
+        activeRole={activeRole} 
+        setActiveRole={setActiveRole}
+        user={user}
+      />
+      <div className="main-content">
+        <Header />
+        {renderRoleSection()}
+      </div>
+    </div>
+  );
+}
+
+export default App;

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Live Student Search</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    #search { padding: 8px; width: 300px; margin-bottom: 20px; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 6px 0; border-bottom: 1px solid #ddd; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <h2>Student List</h2>
+  <input type="text" id="search" placeholder="Search by name or roll number…">
+
+  <ul id="student-list">
+    <!-- Example list items -->
+    <li data-name="Alice Johnson" data-roll="CS101">Alice Johnson — CS101</li>
+    <li data-name="Bob Kumar"      data-roll="CS102">Bob Kumar — CS102</li>
+    <li data-name="Chandini Rao"   data-roll="CS103">Chandini Rao — CS103</li>
+    <li data-name="Deepak Sharma"  data-roll="CS104">Deepak Sharma — CS104</li>
+    <li data-name="Esha Singh"     data-roll="CS105">Esha Singh — CS105</li>
+    <!-- … more students … -->
+  </ul>
+
+  <script>
+    const searchInput = document.getElementById('search');
+    const studentList = document.getElementById('student-list');
+    const students = Array.from(studentList.getElementsByTagName('li'));
+
+    searchInput.addEventListener('input', function() {
+      const query = this.value.trim().toLowerCase();
+
+      students.forEach(li => {
+        const name  = li.getAttribute('data-name').toLowerCase();
+        const roll  = li.getAttribute('data-roll').toLowerCase();
+        if (name.includes(query) || roll.includes(query)) {
+          li.classList.remove('hidden');
+        } else {
+          li.classList.add('hidden');
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
